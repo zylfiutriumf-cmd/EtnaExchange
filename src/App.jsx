@@ -1,0 +1,169 @@
+import { useState } from "react";
+import "./App.css";
+import logoImg from "./assets/logo.png"; // logoja nga folderi assets
+import Home from "./pages/Home";
+import OurServices from "./pages/OurServices";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+
+/* ====== NDRYSHO KËTU TË DHËNAT E BIZNESIT ====== */
+const INFO = {
+  name: "Etna Exchange",
+  phone: "+381 63 8337448",
+  address: "Presevo, 15 Novembar 36,",
+  facebook: "https://www.facebook.com/share/1Dykj5UAmK/?mibextid=wwXIfr",   // vendos linkun e Facebook
+  instagram: "https://www.instagram.com/etnaexchange?bqrl=eTJoanNuMzYyZ253", // vendos linkun e Instagram
+  person: "Valon Ahmeti",
+  mapsEmbed: "https://www.google.com/maps?q=Etna+Exchange&output=embed",
+  logo: logoImg, // logoja e dyqanit (nga src/assets)
+};
+
+const T = {
+  sq: {
+    home: "Ballina", services: "Shërbimet", about: "Rreth nesh", contact: "Kontakti", lang: "Gjuha",
+    welcome: "Mirë se vini në këmbimoren tonë",
+    homeText: "Etna Exchange është vendi ku klientët gjejnë kurse të favorshme këmbimi, shërbim të shpejtë dhe këshilla të sinqerta. Me përvojën tonë shumëvjeçare në këmbimin valutor, ne ofrojmë siguri dhe transparencë në çdo transaksion.Qëllimi ynë është ta bëjmë çdo këmbim të thjeshtë, të përshtatshëm dhe pa stres. Ne jemi të përkushtuar të ofrojmë kurse konkurruese këmbimi dhe shërbim të personalizuar për çdo klient. Çdo klient trajtohet me respekt, ndershmëri dhe profesionalizëm. Ne besojmë se besimi është baza e çdo transaksioni të suksesshëm. Në Etna Exchange, kënaqësia dhe besimi juaj janë gjithmonë prioritetet tona kryesore.",
+    phone: "Telefoni", hours: "Orari i punës", hoursVal: "E hënë – E shtunë: 08:00 – 19:00", location: "Lokacioni",
+    servicesTitle: "Çfarë ju ofrojmë",
+    svc: ["Ndërrimi i valutave të huaja", "Ndërrimi i euros në dinarë dhe anasjelltas", "USD Exchange – Këmbimi i dollarëve", "CHF Exchange – Këmbimi i frangave zvicerane"],
+    payTitle: "Shërbime të tjera", pay: ["Pagesa e rrymës", "Pagesa e telefonit", "Dërgimi i parave"],
+    fast: "Shërbim i shpejtë dhe korrekt",
+    aboutTitle: "Rreth nesh",
+    aboutText: "Etna Exchange është një këmbimore e ndërtuar mbi besimin, korrektësinë dhe respektin ndaj çdo klienti. Qëllimi ynë është që ndërrimi i parave të jetë i thjeshtë, i shpejtë dhe pa halle, qoftë për një shumë të vogël apo për një transaksion më të madh.Te ne mund të ndërroni valutat e huaja me kurse të qarta dhe të drejta. Ofrojmë ndërrimin e euros në dinarë dhe anasjelltas, këmbimin e dollarëve amerikanë (USD) dhe të frangave zvicerane (CHF). Çdo kurs shfaqet hapur, pa kosto të fshehura dhe pa befasi në fund.Përveç ndërrimit të parave, ju ndihmojmë edhe me pagesat e përditshme. Në një vend të vetëm mund të paguani rrymën, faturën e telefonit dhe të dërgoni para te familjarët e të afërmit tuaj, pa mund të paguani rrymën, faturën e telefonit dhe të dërgoni para te familjarët e të afërmit tuaj, pa pritur gjatë dhe pa humbur kohë.Me mbi 10 vite përvojë në këtë fushë, kemi fituar besimin e klientëve që na vizitojnë çdo ditë. Sot 98% e klientëve tanë janë të kënaqur me shërbimin tonë, dhe kjo është dëshmia më e mirë e punës sonë. Ekipi ynë ju pret gjithmonë me buzëqeshje dhe ju ofron shërbim të shpejtë dhe korrekt.",
+    satisfied: "Klientë të kënaqur", years: "Vite përvojë",
+    contactTitle: "Na kontaktoni", role: "Shef / Drejtor", call: "Telefono",
+  },
+  sr: {
+    home: "Početna", services: "Usluge", about: "O nama", contact: "Kontakt", lang: "Jezik",
+    welcome: "Dobrodošli u našu menjačnicu",
+    homeText: "Etna Exchange je mesto gde klijenti mogu pronaći povoljne kurseve, brzu uslugu i iskrene savete.Zahvaljujući našem dugogodišnjem iskustvu u menjačkim poslovima, pružamo sigurnost i transparentnost u svakoj transakciji.Naš cilj je da svaka razmena bude jednostavna, praktična i bez stresa. Posvećeni smo pružanju konkurentnih kurseva i personalizovane usluge svakom klijentu. Prema svakom klijentu odnosimo se sa poštovanjem, iskrenošću i profesionalizmom. Verujemo da je poverenje temelj svake uspešne transakcije. U Etna Exchange-u, vaše zadovoljstvo i poverenje uvek su naši glavni prioriteti. ",
+    phone: "Telefon", hours: "Radno vreme", hoursVal: "Ponedeljak – Subota: 08:00 – 19:00", location: "Lokacija",
+    servicesTitle: "Šta vam nudimo",
+    svc: ["Menjanje stranih valuta", "Menjanje evra u dinare i obrnuto", "USD Exchange – Menjanje dolara", "CHF Exchange – Menjanje švajcarskih franaka"],
+    payTitle: "Ostale usluge", pay: ["Plaćanje struje", "Plaćanje telefona", "Slanje novca"],
+    fast: "Brza i korektna usluga",
+    aboutTitle: "O nama",
+    aboutText: "Etna Exchange je menjačnica izgrađena na poverenju, korektnosti i poštovanju prema svakom klijentu. Naš cilj je da menjanje novca bude jednostavno, brzo i bez briga, bilo da je reč o manjem iznosu ili većoj transakciji.Kod nas možete menjati strane valute po jasnim i poštenim kursevima. Nudimo menjanje evra u dinare i obrnuto, kao i menjanje američkih dolara (USD) i švajcarskih franaka (CHF). Svaki kurs je javno istaknut, bez skrivenih troškova i neprijatnih iznenađenja.Pored menjanja novca, pomažemo vam i oko svakodnevnih plaćanja. Na jednom mestu možete platiti struju, račun za telefon i poslati novac porodici i bliskima, bez dugog čekanja i gubljenja vremena.Sa više od 10 godina iskustva u ovoj oblasti stekli smo poverenje klijenata koji nas posećuju svakog dana. Danas je 98% naših klijenata zadovoljno našom uslugom, što je najbolji dokaz našeg rada.Naš tim vas uvek dočekuje sa osmehom i nudi brzu i korektnu uslugu.",
+    satisfied: "Zadovoljnih klijenata", years: "Godina iskustva",
+    contactTitle: "Kontaktirajte nas", role: "Šef / Direktor", call: "Pozovite",
+  },
+  en: {
+    home: "Home", services: "Our Services", about: "About", contact: "Contact", lang: "Language",
+    welcome: "Welcome to our exchange office",
+    homeText: "Etna Exchange is where customers find fair rates, fast service and honest advice. With long experience in currency exchange, we bring security and transparency to every transaction.Our goal is to make every exchange simple, convenient and stress-free. We are committed to providing competitive exchange rates and personalized customer service. Every customer is treated with respect, honesty and professionalism. We believe that trust is the foundation of every successful transaction. At Etna Exchange, your satisfaction and confidence are always our top priorities.",
+    phone: "Phone", hours: "Working Hours", hoursVal: "Monday – Saturday: 08:00 – 19:00", location: "Location",
+    servicesTitle: "What we offer",
+    svc: ["Foreign currency exchange", "Euro to dinar exchange and vice versa", "USD Exchange – Dollar exchange", "CHF Exchange – Swiss franc exchange"],
+    payTitle: "Other services", pay: ["Electricity bill payment", "Phone bill payment", "Money transfer"],
+    fast: "Fast and accurate service",
+    aboutTitle: "About us",
+    aboutText: "Etna Exchange is an exchange office built on trust, accuracy and respect for every customer. Our goal is to make exchanging money simple, fast and hassle-free, whether it is a small amount or a larger transaction.With us you can exchange foreign currencies at clear and fair rates. We offer euro to dinar exchange and vice versa, as well as US dollars (USD) and Swiss francs (CHF). Every rate is displayed openly, with no hidden costs and no surprises at the end.Besides currency exchange, we also help with everyday payments. In one place you can pay your electricity bill, your phone bill and send money to your family and loved ones, without long waits or wasted time.With more than 10 years of experience in this field, we have earned the trust of customers who visit us every day. Today 98% of our customers are satisfied with our service, which is the best proof of our work. Our team always welcomes you with a smile and offers fast and accurate service.",
+    satisfied: "Satisfied clients", years: "Years of experience",
+    contactTitle: "Get in touch", role: "Boss / Manager / Director", call: "Call now",
+  },
+};
+
+const LANGS = [["sq", "Shqip"], ["sr", "Srpski"], ["en", "English"]];
+const PAGES = ["home", "services", "about", "contact"];
+
+function Logo() {
+  return (
+    <svg className="logo logo-svg" viewBox="0 0 48 48" role="img" aria-label="Etna Exchange">
+      <circle cx="24" cy="24" r="22" className="lg-bg" />
+      <circle cx="24" cy="24" r="18.5" className="lg-ring" />
+      <g className="lg-fg">
+        <rect x="16" y="10" width="3.5" height="17" />
+        <rect x="16" y="10" width="13" height="3.5" />
+        <rect x="16" y="16.8" width="10" height="3.5" />
+        <rect x="16" y="23.5" width="13" height="3.5" />
+      </g>
+      <g className="lg-line">
+        <path d="M15 32h16M28 29.5l3 2.5-3 2.5" />
+        <path d="M33 37H17M20 34.5l-3 2.5 3 2.5" />
+      </g>
+    </svg>
+  );
+}
+
+function Social({ info }) {
+  return (
+    <div className="social">
+      <a href={info.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z" /></svg>
+      </a>
+      <a href={info.instagram} target="_blank" rel="noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
+      </a>
+    </div>
+  );
+}
+
+export default function App() {
+  const [page, setPage] = useState("home");
+  const [lang, setLang] = useState("sq");
+  const [open, setOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const t = T[lang];
+  const props = { t, info: INFO };
+
+  const go = (p) => { setPage(p); setOpen(false); setLangOpen(false); window.scrollTo(0, 0); };
+  const pick = (c) => { setLang(c); setLangOpen(false); setOpen(false); };
+
+  return (
+    <div className="app">
+      <header className="header">
+        <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span /><span /><span />
+        </button>
+        <h1 className="brand" onClick={() => go("home")}>
+          {INFO.logo ? <img className="logo" src={INFO.logo} alt="" /> : <Logo />}
+          {INFO.name}
+        </h1>
+
+        <div className={`menu ${open ? "open" : ""}`}>
+          <nav className="nav">
+            {PAGES.map((p) => (
+              <button key={p} className={page === p ? "active" : ""} onClick={() => go(p)}>{t[p]}</button>
+            ))}
+          </nav>
+          <div className="tools">
+            <div className="lang">
+              <button className={`lang-btn ${langOpen ? "open" : ""}`} aria-expanded={langOpen} onClick={() => setLangOpen(!langOpen)}>
+                {LANGS.find(([c]) => c === lang)[1]}<span className="chev">&lt;</span>
+              </button>
+              {langOpen && (
+                <>
+                  <div className="lang-backdrop" onClick={() => setLangOpen(false)} />
+                  <ul className="lang-list">
+                    {LANGS.map(([c, n]) => (
+                      <li key={c}><button className={lang === c ? "active" : ""} onClick={() => pick(c)}>{n}</button></li>
+                    ))}
+                  </ul>
+                </>
+              )}
+            </div>
+            <Social info={INFO} />
+          </div>
+        </div>
+        {open && <div className="overlay" onClick={() => setOpen(false)} />}
+      </header>
+
+
+      <main>
+        {page === "home" && <Home {...props} />}
+        {page === "services" && <OurServices {...props} />}
+        {page === "about" && <About {...props} />}
+        {page === "contact" && <Contact {...props} />}
+      </main>
+
+      <footer className="footer">
+        <span>© {new Date().getFullYear()} {INFO.name}</span>
+      </footer>
+    </div>
+  );
+}
+
+
+
+
+
