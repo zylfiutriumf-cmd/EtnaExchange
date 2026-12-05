@@ -10,7 +10,9 @@ export default function Home({ t, info }) {
       </div>
       <div className="page">
         <h2 className="title">{t.welcome}</h2>
-        <p className="lead">{t.homeText}</p>
+        <div className="about-text">
+          {(Array.isArray(t.homeText) ? t.homeText : [t.homeText]).map((p) => <p className="lead" key={p}>{p}</p>)}
+        </div>
         <div className="cards three">
           <div className="card"><h3>{t.phone}</h3><p>{info.phone}</p></div>
           <div className="card"><h3>{t.hours}</h3><p>{t.hoursVal}</p></div>
