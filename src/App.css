@@ -216,6 +216,22 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
 .photo.full { height: clamp(260px, 52vw, 1000px); }
 .photo.full img { object-position: center 45%; }
 
+/* rregullim: gjuhët në telefon — lista duhet të jetë mbi sfondin transparent */
+@media (max-width: 860px) {
+  .lang-list { position: relative; z-index: 2; }
+  .lang-backdrop { display: none; }
+}
+
+
+
+
+
+
+
+
+
+
+
 
 
 
