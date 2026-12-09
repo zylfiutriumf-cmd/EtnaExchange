@@ -51,7 +51,7 @@ export default function Contact({ t, info }) {
       <a className="btn map-link" href={info.mapsLink} target="_blank" rel="noreferrer">{t.openMaps}</a>
 
       <div className="person-card">
-        <div className="avatar">👨‍💼</div>
+        <div className="avatar">👤</div>
         <div className="person-info">
           <h3>{info.person}</h3>
           <p>{t.role}</p>
