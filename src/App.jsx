@@ -14,7 +14,7 @@ const INFO = {
   facebook: "https://www.facebook.com/share/1Dykj5UAmK/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/etnaexchange?bqrl=eTJoanNuMzYyZ253",
   person: "Valon Ahmeti",
-  web3formsKey: "6e6ab6b4-630a-4389-a15b-4c1cbfc023c7", // ⬅ VENDOS KËTU ÇELËSIN (Access Key) nga web3forms.com
+  web3formsKey: "", // ⬅ VENDOS KËTU ÇELËSIN (Access Key) nga web3forms.com
   mapsEmbed: "https://www.google.com/maps?q=Etna+Exchange,+15+Novembar+36,+Presevo&z=17&output=embed", // z: 15 më larg, 18 më afër
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Etna+Exchange+15+Novembar+36+Presevo",
   logo: logoImg, // logoja e dyqanit (nga src/assets)
@@ -28,6 +28,10 @@ const T = {
     contact: "Kontakti",
     lang: "Gjuha",
     welcome: "Mirë se vini në këmbimoren tonë",
+    homeSub: "Shërbimet tona",
+    homeSubText: "Përveç ndërrimit të valutave, te ne mund të paguani rrymën, faturën e telefonit dhe pagesa të tjera, si dhe të dërgoni ose pranoni para përmes partnerëve tanë ndërkombëtarë.",
+    wuText: "Western Union është një nga shërbimet më të njohura në botë për dërgimin dhe pranimin e parave. Te ne mund të pranoni para nga familjarët dhe miqtë jashtë vendit, shpejt dhe në mënyrë të sigurt, ose t'i dërgoni ata.",
+    riaText: "Ria Money Transfer është shërbim i besuar për transferim parash drejt shumë vendeve të botës. Dërgoni ose pranoni para shpejt dhe lehtë në Etna Exchange.",
     hours: "Orari i punës",
     hoursVal: "E hënë – E shtunë: 08:00 – 19:00",
     phone: "Telefoni",
@@ -55,6 +59,10 @@ const T = {
     contact: "Kontakt",
     lang: "Jezik",
     welcome: "Dobrodošli u našu menjačnicu",
+    homeSub: "Naše usluge",
+    homeSubText: "Pored menjanja valuta, kod nas možete platiti struju, račun za telefon i druge uplate, kao i poslati ili primiti novac preko naših međunarodnih partnera.",
+    wuText: "Western Union je jedna od najpoznatijih svetskih usluga za slanje i primanje novca. Kod nas možete brzo i bezbedno primiti novac od porodice i prijatelja iz inostranstva ili im ga poslati.",
+    riaText: "Ria Money Transfer je pouzdana usluga za prenos novca u mnoge zemlje sveta. Pošaljite ili primite novac brzo i lako u Etna Exchange-u.",
     hours: "Radno vreme",
     hoursVal: "Ponedeljak – Subota: 08:00 – 19:00",
     phone: "Telefon",
@@ -82,6 +90,10 @@ const T = {
     contact: "Contact",
     lang: "Language",
     welcome: "Welcome to our exchange office",
+    homeSub: "Our services",
+    homeSubText: "Besides currency exchange, you can pay your electricity bill, phone bill and other payments with us, and send or receive money through our international partners.",
+    wuText: "Western Union is one of the world's best-known services for sending and receiving money. With us you can quickly and safely receive money from family and friends abroad, or send it to them.",
+    riaText: "Ria Money Transfer is a trusted service for sending money to many countries around the world. Send or receive money quickly and easily at Etna Exchange.",
     hours: "Working Hours",
     hoursVal: "Monday – Saturday: 08:00 – 19:00",
     phone: "Phone",
@@ -202,6 +214,8 @@ export default function App() {
     </div>
   );
 }
+
+
 
 
 
