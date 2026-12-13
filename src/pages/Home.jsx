@@ -6,8 +6,8 @@ const IMAGE = homeImg;
 // 1) Vendosi fotot në src/assets  2) Hiq // para import-it  3) Shkruaj p.sh. const WU_LOGO = wuLogo;
 // import wuLogo from "../assets/westernunion.png";
 // import riaLogo from "../assets/ria.png";
-const WU_LOGO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGXDodbmuYWyZsMh3jjHhQNmUOS0b_uMzBnobMhL92PQ&s=10";
-const RIA_LOGO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9SyPFRSIxHjZ0x5p-7j9CfBMRvThdthbt_Iv9yebUgw&s=10";
+const WU_LOGO = "https://logos-world.net/wp-content/uploads/2023/06/Western-Union-New-Logo.png";
+const RIA_LOGO = "https://careers.riamoneytransfer.com/system/production/assets/486408/original/ria-social_share.png?s=d94b3e9f2e4df498";
 
 export default function Home({ t, info }) {
   const paragraphs = Array.isArray(t.homeText) ? t.homeText : [t.homeText];

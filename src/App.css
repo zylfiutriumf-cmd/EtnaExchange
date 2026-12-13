@@ -255,5 +255,12 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
 .logo-slot img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 @media (max-width: 860px) { .logo-slot { height: 180px; } }
 
+/* logo: sfond i bardhë, pa qoshe të verdha; fotoja mbush tërë kutinë */
+.logo-slot { background: var(--white); padding: 0; height: 240px; }
+.logo-slot img { width: 100%; height: 100%; object-fit: contain; }
+.logo-slot span { color: var(--black); }
+@media (max-width: 860px) { .logo-slot { height: 200px; } }
+
+
 
 
