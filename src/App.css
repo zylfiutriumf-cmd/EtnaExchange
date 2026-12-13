@@ -261,6 +261,11 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
 .logo-slot span { color: var(--black); }
 @media (max-width: 860px) { .logo-slot { height: 200px; } }
 
+/* logo: fotoja mbush krejt kutinë, pa hapësira të vogla anash */
+.logo-slot { border: 0; }
+.logo-slot img { object-fit: cover; object-position: center; }
+
+
 
 
 
