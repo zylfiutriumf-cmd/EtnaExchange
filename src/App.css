@@ -265,7 +265,12 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
 .logo-slot { border: 0; }
 .logo-slot img { object-fit: cover; object-position: center; }
 
-
+/* 4 partnerë në Home */
+.partner { padding: 18px; }
+.partner p { font-size: .92rem; }
+.partner h3 { font-size: 1.1rem; margin-top: 14px; }
+.partner .logo-slot { height: 150px; }
+@media (max-width: 860px) { .partner .logo-slot { height: 170px; } }
 
 
 

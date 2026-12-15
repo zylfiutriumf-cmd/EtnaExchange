@@ -7,7 +7,7 @@ const IMAGE = homeImg;
 // import wuLogo from "../assets/westernunion.png";
 // import riaLogo from "../assets/ria.png";
 const WU_LOGO = "https://logos-world.net/wp-content/uploads/2023/06/Western-Union-New-Logo.png";
-const RIA_LOGO = "https://careers.riamoneytransfer.com/system/production/assets/486408/original/ria-social_share.png?s=d94b3e9f2e4df498";
+const RIA_LOGO = "https://www.posta.rs/info/pttImageHandler.ashx?ID=3290";
 
 export default function Home({ t, info }) {
   const paragraphs = Array.isArray(t.homeText) ? t.homeText : [t.homeText];
