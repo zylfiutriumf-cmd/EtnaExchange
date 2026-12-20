@@ -14,7 +14,7 @@ const INFO = {
   facebook: "https://www.facebook.com/share/1Dykj5UAmK/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/etnaexchange?bqrl=eTJoanNuMzYyZ253",
   person: "Valon Ahmeti",
-  web3formsKey: "", // ⬅ VENDOS KËTU ÇELËSIN (Access Key) nga web3forms.com
+  web3formsKey: "6e6ab6b4-630a-4389-a15b-4c1cbfc023c7", // ⬅ VENDOS KËTU ÇELËSIN (Access Key) nga web3forms.com
   mapsEmbed: "https://www.google.com/maps?q=Etna+Exchange,+15+Novembar+36,+Presevo&z=17&output=embed", // z: 15 më larg, 18 më afër
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Etna+Exchange+15+Novembar+36+Presevo",
   logo: logoImg, // logoja e dyqanit (nga src/assets)
