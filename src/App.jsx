@@ -14,7 +14,7 @@ const INFO = {
   facebook: "https://www.facebook.com/share/1Dykj5UAmK/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/etnaexchange?bqrl=eTJoanNuMzYyZ253",
   person: "Valon Ahmeti",
-  web3formsKey: "6e6ab6b4-630a-4389-a15b-4c1cbfc023c7", // ⬅ VENDOS KËTU ÇELËSIN (Access Key) nga web3forms.com
+  web3formsKey: "6e6ab6b4-630a-4389-a15b-4c1cbfc023c7", // çelësi nga web3forms.com
   mapsEmbed: "https://www.google.com/maps?q=Etna+Exchange,+15+Novembar+36,+Presevo&z=17&output=embed", // z: 15 më larg, 18 më afër
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Etna+Exchange+15+Novembar+36+Presevo",
   logo: logoImg, // logoja e dyqanit (nga src/assets)
@@ -30,6 +30,8 @@ const T = {
     welcome: "Mirë se vini në këmbimoren tonë",
     homeSub: "Shërbimet tona",
     partnersTitle: "Partnerët tanë",
+    altaShort: "Kjo është pjesë e partnerit tonë.",
+    mgShort: "Kjo është pjesë e partnerit tonë.",
     partnersText: "Punojmë me emra të njohur ndërkombëtarë për t'ju ofruar shërbim të sigurt dhe të besueshëm.",
     homeSubText: "Përveç ndërrimit të valutave, te ne mund të paguani rrymën, faturën e telefonit dhe pagesa të tjera, si dhe të dërgoni ose pranoni para përmes partnerëve tanë ndërkombëtarë.",
     wuText: "Western Union është një nga shërbimet më të njohura në botë për dërgimin dhe pranimin e parave. Te ne mund të pranoni para nga familjarët dhe miqtë jashtë vendit, shpejt dhe në mënyrë të sigurt, ose t'i dërgoni ata.",
@@ -63,6 +65,8 @@ const T = {
     welcome: "Dobrodošli u našu menjačnicu",
     homeSub: "Naše usluge",
     partnersTitle: "Naši partneri",
+    altaShort: "Ovo je deo našeg partnera.",
+    mgShort: "Ovo je deo našeg partnera.",
     partnersText: "Radimo sa poznatim međunarodnim imenima kako bismo vam pružili sigurnu i pouzdanu uslugu.",
     homeSubText: "Pored menjanja valuta, kod nas možete platiti struju, račun za telefon i druge uplate, kao i poslati ili primiti novac preko naših međunarodnih partnera.",
     wuText: "Western Union je jedna od najpoznatijih svetskih usluga za slanje i primanje novca. Kod nas možete brzo i bezbedno primiti novac od porodice i prijatelja iz inostranstva ili im ga poslati.",
@@ -96,6 +100,8 @@ const T = {
     welcome: "Welcome to our exchange office",
     homeSub: "Our services",
     partnersTitle: "Our partners",
+    altaShort: "This is part of our partner network.",
+    mgShort: "This is part of our partner network.",
     partnersText: "We work with well-known international names to offer you a safe and reliable service.",
     homeSubText: "Besides currency exchange, you can pay your electricity bill, phone bill and other payments with us, and send or receive money through our international partners.",
     wuText: "Western Union is one of the world's best-known services for sending and receiving money. With us you can quickly and safely receive money from family and friends abroad, or send it to them.",
@@ -220,6 +226,12 @@ export default function App() {
     </div>
   );
 }
+
+
+
+
+
+
 
 
 

@@ -272,5 +272,13 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
 .partner .logo-slot { height: 150px; }
 @media (max-width: 860px) { .partner .logo-slot { height: 170px; } }
 
+/* partnerët te OurServices: 2 pllaka me logo + një fjali */
+.partners-two .logo-slot { height: 220px; }
+.partners-two .partner p { margin-top: 16px; font-size: 1rem; }
+@media (max-width: 860px) { .partners-two .logo-slot { height: 180px; } }
+
+
+
+
 
 
