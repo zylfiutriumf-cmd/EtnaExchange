@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import logoImg from "./assets/logo.png"; // logoja nga folderi assets
 import menuPhoto from "./assets/Etna.jpeg"; // foto brenda menusë (vetëm në telefon)
@@ -173,6 +173,39 @@ export default function App() {
   const t = T[lang];
   const props = { t, info: INFO, lang };
 
+  // ===== EFEKTET 3D: animacione kur bën scroll + anim i hero-s me miun =====
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".card, .banner, .map, .map-link, .person-card, .contact-us, .page > .title, .subtitle").forEach((el, i) => {
+        if (!el.classList.contains("rv")) { el.classList.add("rv"); el.style.setProperty("--d", `${(i % 4) * 90}ms`); }
+        if (!el.classList.contains("rv-in")) io.observe(el);
+      });
+      return () => io.disconnect();
+    }
+  }, [page, lang]);
+
+  useEffect(() => {
+    if (!window.matchMedia("(hover: hover)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const move = (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = document.documentElement.style;
+        r.setProperty("--mx", ((e.clientX / window.innerWidth) - 0.5) * 2);
+        r.setProperty("--my", ((e.clientY / window.innerHeight) - 0.5) * 2);
+      });
+    };
+    window.addEventListener("mousemove", move);
+    return () => { window.removeEventListener("mousemove", move); cancelAnimationFrame(raf); };
+  }, []);
+
   const go = (p) => { setPage(p); setOpen(false); setLangOpen(false); window.scrollTo(0, 0); };
   const pick = (c) => { setLang(c); setLangOpen(false); setOpen(false); };
 
@@ -229,6 +262,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 

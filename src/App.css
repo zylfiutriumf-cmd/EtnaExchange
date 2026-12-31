@@ -310,6 +310,34 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
   .menu-close:active { transform: none; }
 }
 
+/* =====================================================
+   EFEKTE 3D + ANIMACIONE (ndalen vetë nëse pajisja i ka çaktivizuar)
+   ===================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* kalim i butë 3D kur ndërrohet faqja */
+  main > section { animation: pageIn .6s ease backwards; }
+  @keyframes pageIn { from { opacity: 0; transform: perspective(1200px) translateY(24px) rotateX(5deg); } }
+
+  /* elementet dalin me rrotullim 3D kur bën scroll */
+  .rv { opacity: 0; }
+  .rv-in { opacity: 1; animation: rise .8s cubic-bezier(.2,.7,.2,1) var(--d, 0ms) backwards; }
+  @keyframes rise { from { opacity: 0; transform: perspective(900px) translateY(48px) rotateX(-16deg) scale(.96); } }
+
+  /* hero: zmadhim i butë në hyrje */
+  .photo.full img { animation: heroIn 1.5s ease-out backwards; }
+  @keyframes heroIn { from { scale: 1.18; } to { scale: 1; } }
+
+  /* logoja rrotullohet si monedhë një herë në disa sekonda */
+  .brand .logo { animation: coin 9s ease-in-out infinite; }
+  @keyframes coin { 0% { transform: perspective(300px) rotateY(0); } 10%, 100% { transform: perspective(300px) rotateY(360deg); } }
+}
+
+/* hero: anohet me miun (vetëm kompjuter) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .photo.full img { transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 2.5deg)) rotateX(calc(var(--my, 0) * -2deg)) scale(1.07); transition: transform .3s ease-out; }
+}
+
+
 
 
 
