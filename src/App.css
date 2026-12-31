@@ -277,6 +277,32 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
 .partners-two .partner p { margin-top: 16px; font-size: 1rem; }
 @media (max-width: 860px) { .partners-two .logo-slot { height: 180px; } }
 
+/* foto brenda menusë — vetëm në telefon */
+.menu-photo { display: none; }
+@media (max-width: 860px) {
+  .menu-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; margin-top: auto;
+    border: 2px solid var(--yellow); box-shadow: 0 6px 0 var(--yellow), 0 14px 22px rgba(0,0,0,.4); }
+}
+
+/* sfondi i menusë në telefon = foto (me mbulesë gri që teksti të lexohet) */
+.menu-photo { display: none !important; }
+@media (max-width: 860px) {
+  .menu {
+    background-color: var(--black);
+    background-image: linear-gradient(to bottom, rgba(75,85,99,.92) 0%, rgba(75,85,99,.78) 45%, rgba(75,85,99,.35) 100%), var(--menu-img, none);
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+
+
+
+
+
+
+
+
 
 
 

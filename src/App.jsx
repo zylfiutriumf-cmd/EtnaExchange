@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import logoImg from "./assets/logo.png"; // logoja nga folderi assets
+import menuPhoto from "./assets/Etna.jpeg"; // foto brenda menusë (vetëm në telefon)
 import Home from "./pages/Home";
 import OurServices from "./pages/OurServices";
 import About from "./pages/About";
@@ -18,6 +19,7 @@ const INFO = {
   mapsEmbed: "https://www.google.com/maps?q=Etna+Exchange,+15+Novembar+36,+Presevo&z=17&output=embed", // z: 15 më larg, 18 më afër
   mapsLink: "https://www.google.com/maps/search/?api=1&query=Etna+Exchange+15+Novembar+36+Presevo",
   logo: logoImg, // logoja e dyqanit (nga src/assets)
+  menuImg: menuPhoto, // foto si sfond i menusë në telefon (lëre "" për ta hequr)
 };
 
 const T = {
@@ -30,8 +32,8 @@ const T = {
     welcome: "Mirë se vini në këmbimoren tonë",
     homeSub: "Shërbimet tona",
     partnersTitle: "Partnerët tanë",
-    altaShort: "Kjo është pjesë e partnerit tonë.",
-    mgShort: "Kjo është pjesë e partnerit tonë.",
+    altaShort: "Paguani faturat dhe obligimet e përditshme shpejt dhe lehtë përmes AltaPay.",
+    mgShort: "Dërgoni dhe pranoni para ndërkombëtarisht me MoneyGram.",
     partnersText: "Punojmë me emra të njohur ndërkombëtarë për t'ju ofruar shërbim të sigurt dhe të besueshëm.",
     homeSubText: "Përveç ndërrimit të valutave, te ne mund të paguani rrymën, faturën e telefonit dhe pagesa të tjera, si dhe të dërgoni ose pranoni para përmes partnerëve tanë ndërkombëtarë.",
     wuText: "Western Union është një nga shërbimet më të njohura në botë për dërgimin dhe pranimin e parave. Te ne mund të pranoni para nga familjarët dhe miqtë jashtë vendit, shpejt dhe në mënyrë të sigurt, ose t'i dërgoni ata.",
@@ -65,8 +67,8 @@ const T = {
     welcome: "Dobrodošli u našu menjačnicu",
     homeSub: "Naše usluge",
     partnersTitle: "Naši partneri",
-    altaShort: "Ovo je deo našeg partnera.",
-    mgShort: "Ovo je deo našeg partnera.",
+    altaShort: "Platite račune i svakodnevne obaveze brzo i lako preko AltaPay-a.",
+    mgShort: "Šaljite i primajte novac međunarodno uz MoneyGram.",
     partnersText: "Radimo sa poznatim međunarodnim imenima kako bismo vam pružili sigurnu i pouzdanu uslugu.",
     homeSubText: "Pored menjanja valuta, kod nas možete platiti struju, račun za telefon i druge uplate, kao i poslati ili primiti novac preko naših međunarodnih partnera.",
     wuText: "Western Union je jedna od najpoznatijih svetskih usluga za slanje i primanje novca. Kod nas možete brzo i bezbedno primiti novac od porodice i prijatelja iz inostranstva ili im ga poslati.",
@@ -100,8 +102,8 @@ const T = {
     welcome: "Welcome to our exchange office",
     homeSub: "Our services",
     partnersTitle: "Our partners",
-    altaShort: "This is part of our partner network.",
-    mgShort: "This is part of our partner network.",
+    altaShort: "Pay your bills and everyday obligations quickly and easily through AltaPay.",
+    mgShort: "Send and receive money internationally with MoneyGram.",
     partnersText: "We work with well-known international names to offer you a safe and reliable service.",
     homeSubText: "Besides currency exchange, you can pay your electricity bill, phone bill and other payments with us, and send or receive money through our international partners.",
     wuText: "Western Union is one of the world's best-known services for sending and receiving money. With us you can quickly and safely receive money from family and friends abroad, or send it to them.",
@@ -169,7 +171,7 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const t = T[lang];
-  const props = { t, info: INFO };
+  const props = { t, info: INFO, lang };
 
   const go = (p) => { setPage(p); setOpen(false); setLangOpen(false); window.scrollTo(0, 0); };
   const pick = (c) => { setLang(c); setLangOpen(false); setOpen(false); };
@@ -185,7 +187,7 @@ export default function App() {
           {INFO.name}
         </h1>
 
-        <div className={`menu ${open ? "open" : ""}`}>
+        <div className={`menu ${open ? "open" : ""}`} style={INFO.menuImg ? { "--menu-img": `url("${INFO.menuImg}")` } : undefined}>
           <nav className="nav">
             {PAGES.map((p) => (
               <button key={p} className={page === p ? "active" : ""} onClick={() => go(p)}>{t[p]}</button>
@@ -226,6 +228,9 @@ export default function App() {
     </div>
   );
 }
+
+
+
 
 
 
