@@ -295,6 +295,20 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
   }
 }
 
+/* butoni X për ta mbyllur menunë (vetëm në telefon) */
+.menu-close { display: none; }
+@media (max-width: 860px) {
+  .menu-close { display: grid; place-items: center; position: absolute; top: 14px; right: 16px; width: 42px; height: 42px;
+    border-radius: 50%; border: 1px solid var(--yellow); color: var(--yellow); font-size: 2rem; line-height: 1;
+    box-shadow: 0 3px 0 var(--yellow); z-index: 5; }
+  .menu-close:active { transform: translateY(3px); box-shadow: none; }
+}
+
+/* X: në të njëjtin nivel me 3 vijat, vetëm një rreth */
+@media (max-width: 860px) {
+  .menu-close { top: 12px; right: 18px; width: 38px; height: 38px; font-size: 1.9rem; border: 2px solid var(--yellow); box-shadow: none; }
+  .menu-close:active { transform: none; }
+}
 
 
 

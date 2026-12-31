@@ -188,6 +188,7 @@ export default function App() {
         </h1>
 
         <div className={`menu ${open ? "open" : ""}`} style={INFO.menuImg ? { "--menu-img": `url("${INFO.menuImg}")` } : undefined}>
+          <button className="menu-close" aria-label="Close menu" onClick={() => setOpen(false)}>&times;</button>
           <nav className="nav">
             {PAGES.map((p) => (
               <button key={p} className={page === p ? "active" : ""} onClick={() => go(p)}>{t[p]}</button>
@@ -228,13 +229,6 @@ export default function App() {
     </div>
   );
 }
-
-
-
-
-
-
-
 
 
 
