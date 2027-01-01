@@ -1,4 +1,5 @@
 import homeImg from "../assets/Etna.jpeg";
+import iconLogo from "../assets/logo_ARCHITECTURE.jpeg";
 
 const IMAGE = homeImg;
 
@@ -10,20 +11,40 @@ const WU_LOGO = "https://logos-world.net/wp-content/uploads/2023/06/Western-Unio
 const RIA_LOGO = "https://www.posta.rs/info/pttImageHandler.ashx?ID=3290";
 
 // ===== PARTNERËT E KËMBIMORES =====
-// import altaLogo from "../assets/altapay.png";  pastaj  const ALTA_LOGO = altaLogo;  (ose link https://...)
-const ALTA_LOGO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWYdDnczf2wd0bpWD-J8oXljjKEY9HmfuK2wX-6aML_mcQwNiPA4k1SyU&s=10";
-const MG_LOGO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg-KoZutpsdL7ko3IzEx5FCY5t-wCnib96GO312DdULMoS5up4lcnKhTF6&s=10";
+// Vendos logon (link https://... ose import nga src/assets), p.sh.:
+//   import majancaLogo from "../assets/majanca.png";   const MAJANCA_LOGO = majancaLogo;
+const MAJANCA_LOGO = "https://majanca.com/uploads/markat/majanca-plast/majanca-plast-logo-480.webp";
+const EUROLEJDA_LOGO = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRg-KoZutpsdL7ko3IzEx5FCY5t-wCnib96GO312DdULMoS5up4lcnKhTF6&s=10";
 
-export default function Home({ t, info }) {
+export default function Home({ t, info, lang }) {
   const paragraphs = Array.isArray(t.homeText) ? t.homeText : [t.homeText];
   const partners = [
     { name: "Western Union", logo: WU_LOGO, text: t.wuText },
     { name: "Ria Money Transfer", logo: RIA_LOGO, text: t.riaText },
   ];
+  // Për secilin partner: emri + një fjali për secilën gjuhë
+  // fit: "contain" = logoja shfaqet e tërë;  blur: true = kutia mbushet me të njëjtën foto të turbulluar (pa vija të bardha)
   const ourPartners = [
-    { name: "AltaPay", logo: ALTA_LOGO, text: t.altaShort },
-    { name: "MoneyGram", logo: MG_LOGO, text: t.mgShort },
+    {
+      name: "Majanca",
+      logo: MAJANCA_LOGO,
+      text: { sq: "Majanca është partneri ynë.", sr: "Majanca je naš partner.", en: "Majanca is our partner." },
+    },
+    {
+      name: "Eurolejda",
+      logo: EUROLEJDA_LOGO,
+      fit: "contain",
+      blur: true,
+      text: { sq: "Eurolejda është partneri ynë.", sr: "Eurolejda je naš partner.", en: "Eurolejda is our partner." },
+    },
+    {
+      name: "ICON Architecture",
+      logo: iconLogo,
+      fit: "contain",
+      text: { sq: "ICON Architecture është partneri ynë.", sr: "ICON Architecture je naš partner.", en: "ICON Architecture is our partner." },
+    },
   ];
+  const pick = (text) => (typeof text === "string" ? text : text[lang]);
 
   return (
     <section>
@@ -52,19 +73,25 @@ export default function Home({ t, info }) {
                 {p.logo ? <img src={p.logo} alt={p.name} /> : <span>LOGO</span>}
               </div>
               <h3>{p.name}</h3>
-              <p>{p.text}</p>
+              <p>{pick(p.text)}</p>
             </div>
           ))}
         </div>
 
         <h3 className="subtitle">{t.partnersTitle}</h3>
-        <div className="cards two partners-two">
+        <div className="cards three partners-two">
           {ourPartners.map((p) => (
-            <div className="card partner" key={p.name}>
-              <div className="logo-slot">
-                {p.logo ? <img src={p.logo} alt={p.name} /> : <span>{p.name}</span>}
+            <div
+              className={`card partner`}
+              key={p.name}
+            >
+              <div
+                className={`logo-slot${p.blur ? " fill" : ""}`}
+                style={p.blur && p.logo ? { "--img": `url("${p.logo}")` } : undefined}
+              >
+                {p.logo ? <img src={p.logo} alt={p.name} style={p.fit ? { objectFit: p.fit } : undefined} /> : <span>{p.name}</span>}
               </div>
-              <p>{p.text}</p>
+              <p>{pick(p.text)}</p>
             </div>
           ))}
         </div>
@@ -72,6 +99,10 @@ export default function Home({ t, info }) {
     </section>
   );
 }
+
+
+
+
 
 
 

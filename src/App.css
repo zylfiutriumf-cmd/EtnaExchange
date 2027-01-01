@@ -337,6 +337,9 @@ img.logo { background: none; border: 0; box-shadow: 0 3px 0 var(--yellow); }
   .photo.full img { transform: perspective(1400px) rotateY(calc(var(--mx, 0) * 2.5deg)) rotateX(calc(var(--my, 0) * -2deg)) scale(1.07); transition: transform .3s ease-out; }
 }
 
+/* logo që mbush gjithë katrorin: e njëjta foto e turbulluar mbush anët (pa vija të bardha) */
+.logo-slot.fill { position: relative; isolation: isolate; }
+.logo-slot.fill::before { content: ""; position: absolute; inset: -20px; z-index: -1; background: var(--img) center / cover no-repeat; filter: blur(16px); }
 
 
 
